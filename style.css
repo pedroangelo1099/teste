@@ -1,0 +1,1637 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            #30385f,
+            #151a31 45%,
+            #070a14
+        );
+}
+
+
+/* ESTRELAS */
+
+.estrelas {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        radial-gradient(
+            1px 1px at 8% 15%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 18% 42%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 27% 20%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 37% 68%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 47% 32%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 58% 14%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 67% 57%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 76% 28%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 87% 70%,
+            white,
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 94% 18%,
+            white,
+            transparent
+        );
+
+    opacity: .85;
+}
+
+
+/* TÍTULO */
+
+h1 {
+
+    position: relative;
+
+    margin: 55px 20px 0;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 30px;
+
+    font-weight: 400;
+
+    text-shadow:
+        0 0 12px
+        rgba(255,255,255,.3);
+
+    z-index: 10;
+}
+
+
+/* BOTÃO */
+
+#botao {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    padding:
+        15px 30px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff78aa,
+            #d84c8b
+        );
+
+    color: white;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(255,80,150,.4);
+
+    z-index: 20;
+
+    transition:
+        opacity .3s,
+        transform .25s;
+}
+
+
+#botao:hover {
+
+    transform:
+        translate(-50%, -50%)
+        scale(1.08);
+}
+
+
+/* PARTÍCULAS */
+
+.particula {
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ff83b2;
+
+    pointer-events: none;
+
+    z-index: 30;
+
+    animation:
+        explodir .7s ease-out forwards;
+}
+
+
+@keyframes explodir {
+
+    0% {
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translate(var(--x),var(--y))
+            scale(0);
+
+        opacity: 0;
+    }
+}
+
+
+/* FLOR */
+
+#flor {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 35px;
+
+    width: 300px;
+
+    height: 430px;
+
+    transform:
+        translateX(-50%);
+
+    opacity: 0;
+
+    z-index: 5;
+
+    transition:
+        opacity .8s;
+}
+
+
+#flor.aparecer {
+
+    opacity: 1;
+}
+
+
+/* TERRA */
+
+.terra {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 0;
+
+    width: 90px;
+
+    height: 18px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #473321,
+            #24180f
+        );
+}
+
+
+/* CAULE */
+
+.caule {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 10px;
+
+    width: 13px;
+
+    height: 0;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #245c35,
+            #58b76c,
+            #2a713f
+        );
+
+    transition:
+        height 2.4s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+#flor.aparecer .caule {
+
+    height: 285px;
+}
+
+
+/* FOLHAS */
+
+.folha {
+
+    position: absolute;
+
+    width: 85px;
+
+    height: 38px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5ac875,
+            #276c3c
+        );
+
+    border-radius:
+        100% 0 100% 0;
+
+    opacity: 0;
+
+    box-shadow:
+        inset -6px -5px 9px
+        rgba(0,0,0,.15);
+}
+
+
+.folha-esquerda {
+
+    left: 28px;
+
+    bottom: 105px;
+
+    transform:
+        rotate(20deg)
+        scale(0);
+
+    transition:
+        opacity .8s,
+        transform 1s;
+}
+
+
+.folha-direita {
+
+    right: 28px;
+
+    bottom: 155px;
+
+    transform:
+        rotate(-20deg)
+        scale(0);
+
+    cursor: pointer;
+
+    z-index: 25;
+
+    transition:
+        opacity .8s,
+        transform 1s;
+}
+
+
+#flor.aparecer .folha-esquerda {
+
+    opacity: 1;
+
+    transform:
+        rotate(20deg)
+        scale(1);
+
+    transition-delay: 1.2s;
+}
+
+
+#flor.aparecer .folha-direita {
+
+    opacity: 1;
+
+    transform:
+        rotate(-20deg)
+        scale(1);
+
+    transition-delay: 1.5s;
+
+    animation:
+        chamarFolha 2s
+        ease-in-out
+        infinite;
+}
+
+
+/* FOLHA BALANÇANDO */
+
+@keyframes chamarFolha {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-20deg)
+            translateX(0)
+            rotate(0deg)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            rotate(-20deg)
+            translateX(5px)
+            rotate(-8deg)
+            scale(1.05);
+    }
+}
+
+
+/* FOLHA VOANDO */
+
+.folha-direita.voando {
+
+    animation:
+        folhaVoando 2s
+        cubic-bezier(.2,.7,.2,1)
+        forwards;
+
+    pointer-events: none;
+}
+
+
+@keyframes folhaVoando {
+
+    0% {
+
+        transform:
+            rotate(-20deg)
+            translate(0,0)
+            rotate(0deg)
+            scale(1);
+
+        opacity: 1;
+    }
+
+    25% {
+
+        transform:
+            rotate(-20deg)
+            translate(45px,-30px)
+            rotate(80deg)
+            scale(1.1);
+
+        opacity: 1;
+    }
+
+    55% {
+
+        transform:
+            rotate(-20deg)
+            translate(140px,-70px)
+            rotate(210deg)
+            scale(.9);
+
+        opacity: .9;
+    }
+
+    100% {
+
+        transform:
+            rotate(-20deg)
+            translate(330px,40px)
+            rotate(540deg)
+            scale(.1);
+
+        opacity: 0;
+    }
+}
+
+
+/* NERVURA */
+
+.nervura {
+
+    position: absolute;
+
+    left: 8px;
+
+    top: 19px;
+
+    width: 68px;
+
+    height: 2px;
+
+    background:
+        rgba(255,255,255,.2);
+
+    transform:
+        rotate(-8deg);
+}
+
+
+/* FRASE DA FOLHA */
+
+.texto-folha {
+
+    position: absolute;
+
+    right: -50px;
+
+    bottom: 225px;
+
+    color: white;
+
+    font-size: 15px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transform:
+        translateY(8px);
+
+    text-shadow:
+        0 0 8px
+        rgba(255,255,255,.7);
+
+    transition:
+        opacity 1s,
+        transform 1s;
+
+    z-index: 40;
+}
+
+
+#flor.aparecer .texto-folha {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+    transition-delay: 3.5s;
+
+    animation:
+        brilhoFrase 2s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes brilhoFrase {
+
+    0%,
+    100% {
+
+        opacity: .65;
+    }
+
+    50% {
+
+        opacity: 1;
+    }
+}
+
+
+/* CABEÇA */
+
+.cabeca {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 275px;
+
+    width: 190px;
+
+    height: 190px;
+
+    transform:
+        translateX(-50%)
+        scale(.05);
+
+    opacity: 0;
+
+    transition:
+        transform 1.3s
+        cubic-bezier(.2,.9,.3,1),
+
+        opacity .5s;
+}
+
+
+#flor.aparecer .cabeca {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        scale(1);
+
+    transition-delay: 2.4s;
+}
+
+
+/* PÉTALAS */
+
+.petala {
+
+    position: absolute;
+
+    left: 65px;
+
+    top: 40px;
+
+    transform-origin:
+        50% 88%;
+
+    border-radius:
+        55% 55% 48% 48%;
+}
+
+
+.externa {
+
+    width: 62px;
+
+    height: 92px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffb5d0,
+            #ff7bab,
+            #df4c89
+        );
+
+    box-shadow:
+        inset 5px 6px 13px
+        rgba(255,255,255,.3),
+
+        0 0 12px
+        rgba(255,100,160,.18);
+}
+
+
+.p1 {
+    transform: rotate(0deg) translateY(-43px);
+}
+
+.p2 {
+    transform: rotate(45deg) translateY(-43px);
+}
+
+.p3 {
+    transform: rotate(90deg) translateY(-43px);
+}
+
+.p4 {
+    transform: rotate(135deg) translateY(-43px);
+}
+
+.p5 {
+    transform: rotate(180deg) translateY(-43px);
+}
+
+.p6 {
+    transform: rotate(225deg) translateY(-43px);
+}
+
+.p7 {
+    transform: rotate(270deg) translateY(-43px);
+}
+
+.p8 {
+    transform: rotate(315deg) translateY(-43px);
+}
+
+
+/* PÉTALAS INTERNAS */
+
+.interna {
+
+    width: 48px;
+
+    height: 70px;
+
+    left: 71px;
+
+    top: 58px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd0df,
+            #ff8db7
+        );
+
+    box-shadow:
+        inset 3px 4px 8px
+        rgba(255,255,255,.35);
+}
+
+
+.i1 {
+    transform: rotate(0deg) translateY(-24px);
+}
+
+.i2 {
+    transform: rotate(60deg) translateY(-24px);
+}
+
+.i3 {
+    transform: rotate(120deg) translateY(-24px);
+}
+
+.i4 {
+    transform: rotate(180deg) translateY(-24px);
+}
+
+.i5 {
+    transform: rotate(240deg) translateY(-24px);
+}
+
+.i6 {
+    transform: rotate(300deg) translateY(-24px);
+}
+
+
+/* =========================
+   MIOLO CENTRALIZADO
+========================= */
+
+.miolo {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 58px;
+
+    height: 58px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff7a6 0%,
+            #ffe36b 35%,
+            #f5b928 70%,
+            #c98b13 100%
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(255,210,50,.5);
+
+    z-index: 30;
+}
+
+
+/* SEMENTES */
+
+.semente {
+
+    position: absolute;
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #a8730c;
+}
+
+
+.s1 {
+    left: 10px;
+    top: 13px;
+}
+
+.s2 {
+    left: 27px;
+    top: 8px;
+}
+
+.s3 {
+    left: 40px;
+    top: 18px;
+}
+
+.s4 {
+    left: 11px;
+    top: 32px;
+}
+
+.s5 {
+    left: 27px;
+    top: 39px;
+}
+
+.s6 {
+    left: 41px;
+    top: 34px;
+}
+
+.s7 {
+    left: 20px;
+    top: 23px;
+}
+
+.s8 {
+    left: 34px;
+    top: 27px;
+}
+
+
+/* =========================
+   FOTO NORMAL
+========================= */
+
+.foto-centro {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 125px;
+
+    height: 145px;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    opacity: 0;
+
+    z-index: 50;
+
+    cursor: pointer;
+
+    transition:
+        transform 1s
+        cubic-bezier(.2,.8,.2,1),
+
+        opacity 1s;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    border: 5px solid white;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,120,180,.6);
+}
+
+
+.foto-centro img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.foto-centro.aparecer {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+/* =========================
+   ÁLBUM
+========================= */
+
+.album {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 60;
+}
+
+
+.foto-album {
+
+    position: absolute;
+
+    width: 135px;
+
+    height: 170px;
+
+    padding: 8px;
+
+    background: white;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.35);
+
+    opacity: 0;
+
+    overflow: hidden;
+}
+
+
+.foto-album img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.foto2 {
+
+    left: 8%;
+
+    top: 28%;
+
+    transform:
+        rotate(-12deg)
+        scale(.5);
+}
+
+
+.foto3 {
+
+    right: 8%;
+
+    top: 25%;
+
+    transform:
+        rotate(11deg)
+        scale(.5);
+}
+
+
+/* FOTOS APARECEM */
+
+.album.mostrar .foto2 {
+
+    animation:
+        aparecerFoto2
+        1s
+        forwards;
+}
+
+
+.album.mostrar .foto3 {
+
+    animation:
+        aparecerFoto3
+        1s
+        .5s
+        forwards;
+}
+
+
+@keyframes aparecerFoto2 {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(-12deg)
+            scale(.5);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            rotate(-12deg)
+            scale(1);
+    }
+}
+
+
+@keyframes aparecerFoto3 {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(11deg)
+            scale(.5);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            rotate(11deg)
+            scale(1);
+    }
+}
+
+
+/* MENSAGEM */
+
+.mensagem {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 18px;
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    color: white;
+
+    font-size: 20px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    z-index: 70;
+
+    transition:
+        opacity 1s,
+        transform 1s;
+}
+
+
+.mensagem.aparecer {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    h1 {
+
+        font-size: 23px;
+
+        margin-top: 35px;
+    }
+
+
+    .foto-album {
+
+        width: 95px;
+
+        height: 125px;
+    }
+
+
+    .foto2 {
+
+        left: 3%;
+
+        top: 25%;
+    }
+
+
+    .foto3 {
+
+        right: 3%;
+
+        top: 25%;
+    }
+
+
+    .texto-folha {
+
+        right: -20px;
+
+        bottom: 225px;
+
+        font-size: 13px;
+    }
+
+}
+/* =========================
+   FINAL
+========================= */
+
+#flor.finalizar {
+
+    animation:
+        desaparecerFlor 1.2s
+        ease forwards;
+}
+
+
+@keyframes desaparecerFlor {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            scale(.7);
+
+        visibility: hidden;
+    }
+}
+
+
+/* FOTOS DESAPARECEM */
+
+.album.finalizar {
+
+    animation:
+        desaparecerFotos 1s
+        ease forwards;
+}
+
+
+@keyframes desaparecerFotos {
+
+    0% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: scale(.8);
+
+        visibility: hidden;
+    }
+}
+
+
+/* =========================
+   FRASE FINAL
+========================= */
+
+.frase-final {
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.3);
+
+    width: 100%;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 8px #ff8db7,
+        0 0 20px #ff6fa8,
+        0 0 40px rgba(255,80,150,.8);
+
+    opacity: 0;
+
+    z-index: 200;
+
+    animation:
+        aparecerAmor 1.8s
+        cubic-bezier(.2,.9,.2,1)
+        forwards;
+}
+
+
+@keyframes aparecerAmor {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.3);
+    }
+
+    60% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.12);
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   CORAÇÕES E ESTRELAS
+========================= */
+
+.coracao-final {
+
+    position: fixed;
+
+    font-size: 20px;
+
+    z-index: 190;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation:
+        subirCoracao 3s
+        ease-out
+        forwards;
+}
+
+
+@keyframes subirCoracao {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(.5);
+    }
+
+    20% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-180px)
+            scale(1.2)
+            rotate(20deg);
+    }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .frase-final {
+
+        font-size: 30px;
+
+        padding: 20px;
+    }
+
+}
+/* =========================
+   FRASE PARA CLICAR NA FOTO
+========================= */
+
+.clique-foto {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: calc(50% + 105px);
+
+    transform:
+        translateX(-50%)
+        translateY(15px);
+
+    color: white;
+
+    font-size: 17px;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    z-index: 100;
+
+    text-shadow:
+        0 0 8px rgba(255, 140, 190, .8),
+        0 0 18px rgba(255, 100, 170, .4);
+
+    transition:
+        opacity 1s,
+        transform 1s;
+
+    pointer-events: none;
+}
+
+
+/* aparece depois das fotos */
+
+.clique-foto.aparecer {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    animation:
+        chamarClique 1.8s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes chamarClique {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            translateX(-50%)
+            scale(1.06);
+    }
+}
+
+
+/* desaparece no final */
+
+.clique-foto.sumir {
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        translateY(15px);
+}
+
+/* =========================================
+   AJUSTE PARA CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow: hidden;
+    }
+
+
+    /* =========================
+       TÍTULO
+    ========================== */
+
+    h1 {
+        font-size: 23px;
+
+        margin-top: 35px;
+
+        padding: 0 20px;
+
+        line-height: 1.3;
+    }
+
+
+    /* =========================
+       BOTÃO
+    ========================== */
+
+    #botao {
+        font-size: 18px;
+
+        padding: 13px 25px;
+
+        white-space: nowrap;
+    }
+
+
+    /* =========================
+       FLOR
+    ========================== */
+
+    #flor {
+
+        width: 270px;
+
+        height: 390px;
+
+        bottom: 25px;
+
+        transform:
+            translateX(-50%)
+            scale(.88);
+
+        transform-origin:
+            bottom center;
+    }
+
+
+    #flor.aparecer {
+
+        transform:
+            translateX(-50%)
+            scale(.88);
+    }
+
+
+    /* =========================
+       CABEÇA DA FLOR
+    ========================== */
+
+    .cabeca {
+
+        width: 190px;
+
+        height: 190px;
+
+        bottom: 255px;
+    }
+
+
+    /* =========================
+       FOTO CENTRAL
+    ========================== */
+
+    .foto-centro {
+
+        width: 105px;
+
+        height: 125px;
+    }
+
+
+    /* =========================
+       FRASE DA FOLHA
+    ========================== */
+
+    .texto-folha {
+
+        right: -5px;
+
+        bottom: 215px;
+
+        font-size: 13px;
+
+        padding: 5px 10px;
+
+        background:
+            rgba(10, 12, 25, .35);
+
+        border-radius: 15px;
+    }
+
+
+    /* =========================
+       FOTOS LATERAIS
+    ========================== */
+
+    .foto-album {
+
+        width: 95px;
+
+        height: 125px;
+
+        padding: 6px;
+    }
+
+
+    .foto2 {
+
+        left: 3%;
+
+        top: 27%;
+    }
+
+
+    .foto3 {
+
+        right: 3%;
+
+        top: 27%;
+    }
+
+
+    /* =========================
+       MENSAGEM
+    ========================== */
+
+    .mensagem {
+
+        width: 90%;
+
+        bottom: 12px;
+
+        font-size: 17px;
+
+        line-height: 1.3;
+
+        text-align: center;
+    }
+
+
+    /* =========================
+       "CLIQUE NA FOTO"
+    ========================== */
+
+    .clique-foto {
+
+        width: 90%;
+
+        top: calc(50% + 90px);
+
+        font-size: 15px;
+
+        white-space: normal;
+
+        text-align: center;
+
+        line-height: 1.4;
+    }
+
+
+    /* =========================
+       FRASE FINAL
+    ========================== */
+
+    .frase-final {
+
+        width: 90%;
+
+        padding: 10px;
+
+        font-size: 30px;
+
+        line-height: 1.25;
+
+        text-align: center;
+    }
+
+
+    /* =========================
+       PARTÍCULAS
+    ========================== */
+
+    .particula {
+
+        width: 6px;
+
+        height: 6px;
+    }
+
+}
